@@ -1,43 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Morgan Houston's Portfolio, A Game & Web Developer"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morgan Houston's Portfolio</title>
+  <meta name="description" content="Morgan Houston's Portfolio, A Game &amp; Web Developer">
+  <meta name="theme-color" content="#0f0b10">
+  <link rel="canonical" href="https://morganhouston.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Morgan Houston's Portfolio">
+  <meta property="og:description" content="Game and web developer. Unity, C#, JavaScript and SQL.">
+  <meta property="og:url" content="https://morganhouston.com/">
+  <meta property="og:image" content="https://morganhouston.com/images/welcome.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+  </svg>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Morgan Houston's Portfolio</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <a class="skip-link" href="#projects">Skip to projects</a>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <nav class="nav" aria-label="Main">
+    <a href="#connect">Connect</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+  <header id="connect" class="banner">
+    <div class="intro">
+      <p class="greeting" id="greeting" aria-hidden="true">Hello,</p>
+      <h1>My name is Morgan Houston.</h1>
+      <p class="lead">I am an aspiring Game Developer, creating everlasting relationships with real-time 3D! I teach Programming &amp; Game Development!</p>
+      <ul class="social" aria-label="Connect with me">
+        <li><a href="https://twitter.com/mm6sgamingco" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#icon-x"></use></svg></a></li>
+        <li><a href="https://linkedin.com/in/morgan-houston" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"></use></svg></a></li>
+        <li><a href="https://github.com/mmhousto" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#icon-github"></use></svg></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects" class="section">
+      <h2>My Projects</h2>
+      <p id="projects-status" class="status" role="status">Loading projects…</p>
+      <div id="project-list" class="projects"></div>
+      <noscript><p class="status">Turn on JavaScript to see the project list, or visit <a href="https://github.com/mmhousto">my GitHub</a>.</p></noscript>
+    </section>
+
+    <!-- Filled in from MySQL by main.js -->
+    <template id="project-template">
+      <article class="project">
+        <img class="project-image" alt="" width="960" height="540" loading="lazy">
+        <div class="project-body">
+          <h3 class="project-title"></h3>
+          <p class="project-description"></p>
+          <p class="project-tech"></p>
+          <p class="project-links">
+            <a class="button project-visit" target="_blank" rel="noopener noreferrer">Visit</a>
+            <a class="button button-outline project-repo" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-github"></use></svg>Code</a>
+          </p>
+        </div>
+      </article>
+    </template>
+
+    <section id="about" class="section about">
+      <h2>About Me</h2>
+      <div class="about-layout">
+        <div class="bubble-wrap">
+          <button id="bubble" class="bubble" type="button">
+            <span id="bubble-text" aria-live="polite">I love video games! Whether it is playing or developing them. Diving into another world is so fascinating to me.</span>
+          </button>
+          <div class="click-me" id="click-me" aria-hidden="true"><img src="/images/arrow.png" alt="" width="56" height="56"><span>Click Here</span></div>
+        </div>
+        <img class="portrait" src="/images/me.webp" alt="Morgan Houston" width="640" height="640" loading="lazy">
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Contact Me</h2>
+      <dl>
+        <dt>Phone</dt><dd><a href="tel:+19186062038">(918) 606-2038</a></dd>
+        <dt>Email</dt><dd><a href="mailto:mmhouston6@live.com">mmhouston6@live.com</a></dd>
+      </dl>
+      <a class="button" href="https://mms-gaming.com/contactform.html" target="_blank" rel="noopener noreferrer">MMs Gaming Community Contact Form</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Morgan Houston &copy; 2026</p>
+    <p>Arrow icon by <a href="https://www.freepik.com">Freepik</a> from <a href="https://www.flaticon.com/">Flaticon</a></p>
+  </footer>
+</body>
 </html>
