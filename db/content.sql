@@ -39,6 +39,32 @@ INSERT INTO projects (sort_order, title, description, built_with, image, url, re
  'XAMPP, Apache, MySQL, HTML5, CSS3, JavaScript, PHP, and Google Maps API', 'del-delivery-drivers.webp',
  NULL, 'https://github.com/mmhousto/DeliveryDatabase');
 
+INSERT INTO games (project_title, slug, booth, play_url, offer, controls, store_label, store_url) VALUES
+('ZombCube', 'zombcube', 1,
+ 'https://mms-gaming.com/ZombCube/Play-ZombCube/', 'Full game, about 88 MB to load',
+ 'Click the game first, then use the mouse and keyboard.',
+ 'Get it on Steam', 'https://store.steampowered.com/app/3035180/ZombCube/'),
+('Kaleidoscopic Illusions', 'kaleidoscope', 2,
+ NULL, 'Six of the app''s free illusions',
+ 'Use the arrow keys or the buttons to change illusion.',
+ 'App Store', 'https://apps.apple.com/us/app/kaleidoscopic-illusions/id6476451526'),
+('Magnet Destroyer', 'magnet-destroyer', 3,
+ 'https://mms-gaming.com/Magnet-Destroyer/Play-Magnet-Destroyer/', 'Full game, about 21 MB to load',
+ 'Click the game first, then use the mouse and keyboard.',
+ 'Get it on itch.io', 'https://mms-gaming-co.itch.io/magnet-destroyer'),
+('Paddle Balls', 'paddle-balls', 4,
+ 'https://mms-gaming.com/Gravity-Balls/Play/#game', 'Full game, about 56 MB to load',
+ 'Click the game first, then use the mouse and keyboard.',
+ 'App Store', 'https://apps.apple.com/us/app/paddle-balls/id1549834349'),
+('Imprecision', 'imprecision', 5,
+ NULL, 'A short archery demo made for this site',
+ 'Move to aim, hold to pull back, let go to fire. Or use the arrow keys and Space.',
+ 'Get it on Steam', 'https://store.steampowered.com/app/2466820/Imprecision/'),
+('Ricomet', 'ricomet', 6,
+ NULL, 'A short demo made for this site',
+ 'Drag anywhere to aim, let go to dash. Or use the arrow keys and Space.',
+ 'Join the TestFlight beta', 'https://testflight.apple.com/join/Zy8x9raz');
+
 INSERT INTO about_lines (sort_order, body) VALUES
 (10, 'I love video games! Whether it is playing or developing them. Diving into another world is so fascinating to me.'),
 (20, 'My top tech skills are C#, Unity, JavaScript, SQL, HTML, CSS and node.js!'),

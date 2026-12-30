@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://mms-gaming.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Morgan Houston's Arcade</title>
+  <meta name="description" content="Walk around a neon arcade and play Morgan Houston's games in your browser.">
+  <meta name="theme-color" content="#0f0b10">
+  <link rel="canonical" href="https://mmhousto.github.io/Portfolio/arcade/">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="arcade.css">
+  <script type="application/json" id="games"><!-- GAMES: filled in from db/content.sql by build.js --></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a href="../">Portfolio</a>
+    <nav id="booths" aria-label="Go to a game"></nav>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">Morgan Houston's Arcade</h1>
+    <p id="hint" class="hint">Loading the arcade…</p>
+    <section id="card" class="card" aria-live="polite" hidden>
+      <h2 id="card-title"></h2>
+      <p id="card-description"></p>
+      <p id="card-offer" class="offer"></p>
+      <p class="actions">
+        <button id="play" type="button">Play</button>
+        <a id="card-store" target="_blank" rel="noopener noreferrer"></a>
+      </p>
+    </section>
+    <div id="stick" class="stick" aria-hidden="true"><span></span></div>
+  </main>
+
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-bar">
+      <h2 id="player-title"></h2>
+      <p id="player-controls"></p>
+      <button id="fullscreen" type="button">Full screen</button>
+      <button id="close" type="button">Back to arcade</button>
+    </div>
+    <div id="stage" class="stage"></div>
+  </dialog>
+
+  <noscript><p class="hint">The arcade needs JavaScript. You can still see everything on the <a href="../">portfolio page</a>.</p></noscript>
+</body>
+</html>
