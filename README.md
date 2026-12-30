@@ -27,7 +27,6 @@ You need Node.js 22.13 or newer. There is nothing to install.
 
 `site/arcade/` is a 3D room where visitors walk up to a game and play it. The `games` table in `db/content.sql` says what is in each booth.
 
-- A game with a `play_url` opens its browser build from mms-gaming.com in a sandboxed frame. The page's Content-Security-Policy allows frames from that site only.
-- A game without one runs the demo in `site/arcade/demos/<slug>.js`. To swap in the real game later, export it from Unity for the web, host it on mms-gaming.com, and set `play_url`, `offer` and `controls`.
+- Play runs the demo in `site/arcade/demos/<slug>.js`. Each one exports `start(stage)`, which returns a function that stops it. Nothing loads from another site, and the page's Content-Security-Policy enforces that.
 - Booth scenery is in `site/arcade/world.js`, in `THEMES`.
 - `site/arcade/vendor/three.js` is [three.js](https://threejs.org) 0.188.0 (MIT licence), bundled with esbuild from only the classes listed in its `export`. If you use another three.js class, bundle it again.

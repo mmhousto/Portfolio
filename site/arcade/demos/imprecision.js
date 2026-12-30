@@ -1,6 +1,7 @@
 // A small archery range in the style of Imprecision: ten arrows, three targets.
 import * as THREE from '../vendor/three.js';
 import { element, showPanel, runLoop } from './stage.js';
+import { addBlock, createView, material } from './view3d.js';
 
 const ARROWS = 10;
 const GRAVITY = 9.8;
@@ -12,32 +13,18 @@ const { PI, sin, cos, min, max, floor, hypot } = Math;
 export function start(stage) {
   const canvas = element('canvas', { tabIndex: 0, ariaLabel: 'Imprecision archery demo' });
   const status = element('div', { ariaLive: 'polite' });
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const view = createView(canvas, { fov: 50, portraitFov: 70, background: 0x101c3f, fog: [25, 75] });
+  const { scene, camera } = view;
   stage.replaceChildren(canvas, element('div', { className: 'stage-controls' }, status));
 
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x101c3f);
-  scene.fog = new THREE.Fog(0x101c3f, 25, 75);
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 120);
-  camera.rotation.order = 'YXZ';
   camera.position.set(0, 1.7, 0);
-  scene.add(camera, new THREE.HemisphereLight(0x9db4ff, 0x20351f, 1.8));
+  scene.add(new THREE.HemisphereLight(0x9db4ff, 0x20351f, 1.8));
   const moonlight = new THREE.DirectionalLight(0xffe2b8, 1.6);
   moonlight.position.set(-6, 10, 8);
   scene.add(moonlight);
 
-  const material = (color) => new THREE.MeshLambertMaterial({ color });
-  const block = new THREE.BoxGeometry(1, 1, 1);
   const wood = material(0x5a3a20);
   const greens = [material(0x1f6b2a), material(0x2c8a37), material(0x2f7a2a)];
-  function addBlock(parent, blockMaterial, w, h, d, x, y, z) {
-    const mesh = new THREE.Mesh(block, blockMaterial);
-    mesh.scale.set(w, h, d);
-    mesh.position.set(x, y, z);
-    parent.add(mesh);
-    return mesh;
-  }
-
   addBlock(scene, greens[2], 120, 1, 140, 0, -0.5, -40);
   addBlock(scene, material(0x8a6a3c), 3.4, 0.04, 60, 0, 0.01, -28);
   addBlock(scene, new THREE.MeshBasicMaterial({ color: 0xf3eed6, fog: false }), 6, 6, 1, 22, 26, -80);
@@ -187,20 +174,6 @@ export function start(stage) {
     }
   }
 
-  function draw() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (width && height && (canvas.dataset.size !== `${width}x${height}`)) {
-      canvas.dataset.size = `${width}x${height}`;
-      renderer.setPixelRatio(min(devicePixelRatio, 2));
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.fov = camera.aspect < 1 ? 70 : 50;
-      camera.updateProjectionMatrix();
-    }
-    renderer.render(scene, camera);
-  }
-
   // Moving the pointer turns the view, so a finger can start anywhere.
   let last = null;
   canvas.addEventListener('pointermove', (event) => {
@@ -233,11 +206,10 @@ export function start(stage) {
   reset();
   const stopLoop = runLoop((dt) => {
     update(dt);
-    draw();
+    view.draw();
   });
   return () => {
     stopLoop();
-    renderer.dispose();
-    renderer.forceContextLoss();
+    view.dispose();
   };
 }

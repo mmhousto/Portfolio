@@ -19,7 +19,7 @@ function loadContent() {
   const projects = db.prepare('SELECT * FROM projects ORDER BY sort_order').all();
   const lines = db.prepare('SELECT body FROM about_lines ORDER BY sort_order').all().map((row) => row.body);
   const games = db.prepare(`
-    SELECT title, description, image, slug, booth, play_url AS playUrl, offer, controls,
+    SELECT title, description, image, slug, booth, offer, controls,
            store_label AS storeLabel, store_url AS storeUrl, url AS pageUrl
     FROM games JOIN projects ON title = project_title ORDER BY booth`).all();
   db.close();
