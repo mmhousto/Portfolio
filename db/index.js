@@ -10,8 +10,10 @@ function connectionSettings(env) {
   for (const key of ['DB_NAME', 'DB_USER', 'DB_PASSWORD']) {
     if (!env[key]) throw new Error(`Missing environment variable ${key}`);
   }
+  // "localhost" can resolve to IPv6, which Hostinger's MySQL users may not accept.
+  const host = !env.DB_HOST || env.DB_HOST === 'localhost' ? '127.0.0.1' : env.DB_HOST;
   return {
-    host: env.DB_HOST || '127.0.0.1',
+    host,
     port: Number(env.DB_PORT) || 3306,
     database: env.DB_NAME,
     user: env.DB_USER,
