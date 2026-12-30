@@ -116,7 +116,7 @@ function updateNearby() {
   button.setAttribute('aria-current', 'true');
   byId('card-title').textContent = game.title;
   byId('card-description').textContent = game.description;
-  byId('card-offer').textContent = game.playUrl && touch ? `${game.offer}. Works best on a computer.` : `${game.offer}.`;
+  byId('card-offer').textContent = `${game.offer}.`;
   byId('card-store').textContent = game.storeLabel;
   byId('card-store').href = game.storeUrl;
 }
@@ -222,17 +222,6 @@ async function openGame(game) {
   byId('player-controls').textContent = game.controls;
   dialog.showModal();
 
-  if (game.playUrl) {
-    const frame = document.createElement('iframe');
-    frame.title = game.title;
-    frame.allow = 'autoplay; fullscreen; gamepad';
-    // Lets the game run and save, but not take over the whole tab.
-    frame.sandbox = 'allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-forms';
-    frame.src = game.playUrl;
-    stage.replaceChildren(frame);
-    frame.focus();
-    return;
-  }
   try {
     const demo = await import(`./demos/${game.slug}.js`);
     if (dialog.open) stopGame = demo.start(stage);
@@ -252,7 +241,7 @@ byId('fullscreen').addEventListener('click', () => byId('stage').requestFullscre
 byId('player').addEventListener('close', () => {
   stopGame?.();
   stopGame = null;
-  byId('stage').replaceChildren(); // removing the frame unloads the game
+  byId('stage').replaceChildren();
 });
 
 // ---- Start ----

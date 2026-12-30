@@ -1,5 +1,5 @@
 // A small taste of Ricomet: dash, ricochet, and keep the chain going.
-import { element, showPanel, runLoop } from './stage.js';
+import { element, fitArena, showPanel, runLoop } from './stage.js';
 
 const MARGIN = 16;
 const DASH_SPEED = 1050;
@@ -130,22 +130,8 @@ export function start(stage) {
     context.stroke();
   }
 
-  function view() {
-    const scale = min(canvas.clientWidth / arena.width, canvas.clientHeight / arena.height);
-    return { scale, left: (canvas.clientWidth - arena.width * scale) / 2, top: (canvas.clientHeight - arena.height * scale) / 2 };
-  }
-
   function draw() {
-    const ratio = min(devicePixelRatio, 2);
-    const width = Math.round(canvas.clientWidth * ratio);
-    const height = Math.round(canvas.clientHeight * ratio);
-    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
-    const { scale, left, top } = view();
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.fillStyle = '#05030a';
-    context.fillRect(0, 0, width, height);
-    context.setTransform(scale * ratio, 0, 0, scale * ratio, left * ratio, top * ratio);
-
+    fitArena(context, arena, '#05030a');
     context.fillStyle = '#0d0820';
     context.fillRect(0, 0, arena.width, arena.height);
     context.lineWidth = 1;

@@ -59,10 +59,13 @@ dialog[open] { display: flex; flex-direction: column; }
 .player-bar h2 { font-size: 1.125rem; }
 .player-bar p { margin-right: auto; color: var(--muted); }
 .stage { position: relative; flex: 1; min-height: 0; background: #000; }
-.stage iframe { width: 100%; height: 100%; border: 0; background: #fff; }
 .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; outline-offset: -3px; }
 .stage-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; background: rgb(15 11 16 / 0.75); }
 .stage-panel p { max-width: 34rem; }
+.stage-hud { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; font-size: 1.125rem; font-weight: 600; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.stage-hud > :last-child { margin-left: auto; }
+.health { flex: 1; max-width: 26rem; height: 0.75rem; margin-inline: auto; background: #c01616; }
+.health span { display: block; height: 100%; background: #1ddb1d; transform-origin: left; }
 .stage-controls { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0.75rem 1rem; background: rgb(15 11 16 / 0.85); }
 .stage-controls div { width: 24rem; text-align: center; }
 .stage-controls small { color: var(--muted); font-size: 0.9375rem; }

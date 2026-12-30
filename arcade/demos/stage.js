@@ -30,3 +30,17 @@ export function runLoop(frame) {
   });
   return () => cancelAnimationFrame(id);
 }
+
+// Sizes a 2D canvas to its box, then scales and centres the arena inside it.
+export function fitArena(context, arena, background) {
+  const { canvas } = context;
+  const ratio = Math.min(devicePixelRatio, 2);
+  const width = Math.round(canvas.clientWidth * ratio);
+  const height = Math.round(canvas.clientHeight * ratio);
+  if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.fillStyle = background;
+  context.fillRect(0, 0, width, height);
+  const scale = Math.min(width / arena.width, height / arena.height);
+  context.setTransform(scale, 0, 0, scale, (width - arena.width * scale) / 2, (height - arena.height * scale) / 2);
+}
