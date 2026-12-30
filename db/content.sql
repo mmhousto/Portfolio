@@ -1,28 +1,40 @@
--- Starting content. The server runs this once, when the projects table is empty.
-START TRANSACTION;
+-- The website's content. Edit this file, then push to master to update the site.
+-- Projects appear in sort_order. Use NULL to leave out a tech line or a button.
 
 INSERT INTO projects (sort_order, title, description, built_with, image, url, repo_url) VALUES
-(10, 'ZombCube',
- 'Play ZombCube, a 3D fps, zombie-survival game for free online on PC, Xbox, MacOS, tvOS, iOS, and Android.',
+(10, 'Ricomet',
+ 'A one-finger neon arcade roguelite for iPhone and iPad. Drag, release and ricochet through waves, bosses and wild upgrade builds. On the App Store January 4, 2027.',
+ NULL, 'ricomet.webp',
+ 'https://mms-gaming.com/Ricomet/', 'https://github.com/mmhousto/ArcadeStyleRoguelite'),
+(20, 'Kaleidoscopic Illusions',
+ 'A collection of 97 moving optical illusions and kaleidoscopes for iPhone and iPad. Start with 13 free illusions and a free pick every day.',
+ NULL, 'kaleidoscopic-illusions.webp',
+ 'https://mms-gaming.com/Kaleidoscopic-Illusions/', 'https://github.com/mmhousto/Kaleidoscopic-Illusions'),
+(30, 'Imprecision',
+ 'A first and third person medieval archery action-adventure rogue-lite. Play as the lone archer Örvar and take down the Black Knights of Bjørn. Out now on Steam, Xbox, iPhone and iPad.',
+ NULL, 'imprecision.webp',
+ 'https://mms-gaming.com/Imprecision/', NULL),
+(40, 'ZombCube',
+ 'A free first-person, wave-based zombie survival game. Play solo, split-screen co-op or online with up to 4 friends on PC, Mac, Xbox, iPhone, iPad, Apple TV and Roblox, or in your browser.',
  'the Unity Engine', 'zombcube.webp',
  'https://mms-gaming.com/ZombCube/', 'https://github.com/mmhousto/ZombCube'),
-(20, 'Paddle Balls',
+(50, 'Paddle Balls',
  'A native mobile arcade game, like pong with gravity! Available on iOS, Android and PC.',
  'Unity Engine and C#', 'paddle-balls.webp',
  'https://mms-gaming.com/Gravity-Balls/', 'https://github.com/mmhousto/Gravity-Balls'),
-(30, 'Magnet Destroyer',
+(60, 'Magnet Destroyer',
  'Play this new, free, casual, arcade game, Magnet Destroyer! Available on iOS and Android.',
  'Unity and Sloyd.ai', 'magnet-destroyer.webp',
- 'https://mms-gaming.com/Magnet-Destroyer/', 'https://github.com/mmhousto/Magnet-Destroyer'),
-(40, 'MM''s Gaming Community',
+ 'https://mms-gaming.com/Magnet-Destroyer/', NULL),
+(70, 'MM''s Gaming Community',
  'A place for gamers to play free online games and discuss gaming! If they have an account, as they play they will earn points. Gamers can use the points to get colored backgrounds, image backgrounds, circle trails, fonts, and custom cursors.',
  'XAMPP, MySQL, HTML5, CSS3, JavaScript, Ajax and PHP', 'mms-gaming.webp',
  'https://mms-gaming.com/', 'https://github.com/mmhousto/MMsGaming'),
-(50, 'My Stripes',
+(80, 'My Stripes',
  'An e-commerce website for a clothing app. A remake of the Ruby on Rails version.',
  'Postgres, Express, React, Node.JS, SCSS, Heroku and JavaScript', 'my-stripes.webp',
- NULL, 'https://github.com/zda17/MyStripesShop---API'),
-(60, 'Del Delivery Drivers',
+ NULL, NULL),
+(90, 'Del Delivery Drivers',
  'A web app, created to compare the prices of different delivery services.',
  'XAMPP, Apache, MySQL, HTML5, CSS3, JavaScript, PHP, and Google Maps API', 'del-delivery-drivers.webp',
  NULL, 'https://github.com/mmhousto/DeliveryDatabase');
@@ -36,5 +48,3 @@ INSERT INTO about_lines (sort_order, body) VALUES
 (60, 'My first game I ever played was, Mario Party 2, on the N64. One of my favorite games is Borderlands 2.'),
 (70, 'I currently work as an Instructor, for GCTC, teaching Programming and Game Development. This strengthens my C# and Unity skills and improves my leadership.'),
 (80, 'I love video games and soccer! Messi > Ronaldo');
-
-COMMIT;

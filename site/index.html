@@ -2,21 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Morgan Houston's Portfolio</title>
   <meta name="description" content="Morgan Houston's Portfolio, A Game &amp; Web Developer">
   <meta name="theme-color" content="#0f0b10">
-  <link rel="canonical" href="https://morganhouston.com/">
+  <link rel="canonical" href="https://mmhousto.github.io/Portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Morgan Houston's Portfolio">
   <meta property="og:description" content="Game and web developer. Unity, C#, JavaScript and SQL.">
-  <meta property="og:url" content="https://morganhouston.com/">
-  <meta property="og:image" content="https://morganhouston.com/images/welcome.webp">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/logo192.png">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/main.js" defer></script>
+  <meta property="og:url" content="https://mmhousto.github.io/Portfolio/">
+  <meta property="og:image" content="https://mmhousto.github.io/Portfolio/images/welcome.webp">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="logo192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
@@ -40,7 +42,7 @@
       <h1>My name is Morgan Houston.</h1>
       <p class="lead">I am an aspiring Game Developer, creating everlasting relationships with real-time 3D! I teach Programming &amp; Game Development!</p>
       <ul class="social" aria-label="Connect with me">
-        <li><a href="https://twitter.com/mm6sgamingco" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#icon-x"></use></svg></a></li>
+        <li><a href="https://x.com/MMs_Gaming_Co" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#icon-x"></use></svg></a></li>
         <li><a href="https://linkedin.com/in/morgan-houston" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#icon-linkedin"></use></svg></a></li>
         <li><a href="https://github.com/mmhousto" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#icon-github"></use></svg></a></li>
       </ul>
@@ -50,37 +52,24 @@
   <main>
     <section id="projects" class="section">
       <h2>My Projects</h2>
-      <p id="projects-status" class="status" role="status">Loading projects…</p>
-      <div id="project-list" class="projects"></div>
-      <noscript><p class="status">Turn on JavaScript to see the project list, or visit <a href="https://github.com/mmhousto">my GitHub</a>.</p></noscript>
+      <div class="projects">
+<!-- PROJECTS: filled in from db/content.sql by build.js -->
+      </div>
     </section>
-
-    <!-- Filled in from MySQL by main.js -->
-    <template id="project-template">
-      <article class="project">
-        <img class="project-image" alt="" width="960" height="540" loading="lazy">
-        <div class="project-body">
-          <h3 class="project-title"></h3>
-          <p class="project-description"></p>
-          <p class="project-tech"></p>
-          <p class="project-links">
-            <a class="button project-visit" target="_blank" rel="noopener noreferrer">Visit</a>
-            <a class="button button-outline project-repo" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-github"></use></svg>Code</a>
-          </p>
-        </div>
-      </article>
-    </template>
 
     <section id="about" class="section about">
       <h2>About Me</h2>
+      <template id="about-lines">
+<!-- ABOUT_LINES: filled in from db/content.sql by build.js -->
+      </template>
       <div class="about-layout">
         <div class="bubble-wrap">
           <button id="bubble" class="bubble" type="button">
-            <span id="bubble-text" aria-live="polite">I love video games! Whether it is playing or developing them. Diving into another world is so fascinating to me.</span>
+            <span id="bubble-text" aria-live="polite"><!-- FIRST_LINE --></span>
           </button>
-          <div class="click-me" id="click-me" aria-hidden="true"><img src="/images/arrow.png" alt="" width="56" height="56"><span>Click Here</span></div>
+          <div class="click-me" id="click-me" aria-hidden="true"><img src="images/arrow.png" alt="" width="56" height="56"><span>Click Here</span></div>
         </div>
-        <img class="portrait" src="/images/me.webp" alt="Morgan Houston" width="640" height="640" loading="lazy">
+        <img class="portrait" src="images/me.webp" alt="Morgan Houston" width="640" height="640" loading="lazy">
       </div>
     </section>
 

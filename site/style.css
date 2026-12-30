@@ -1,13 +1,13 @@
 @font-face {
   font-family: Rubik;
-  src: url("/fonts/rubik-latin-ext-wght-normal.woff2") format("woff2");
+  src: url("fonts/rubik-latin-ext-wght-normal.woff2") format("woff2");
   font-weight: 300 900;
   font-display: swap;
   unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: Rubik;
-  src: url("/fonts/rubik-latin-wght-normal.woff2") format("woff2");
+  src: url("fonts/rubik-latin-wght-normal.woff2") format("woff2");
   font-weight: 300 900;
   font-display: swap;
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
@@ -27,7 +27,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
 body {
   margin: 0;
-  background: var(--bg) url("/images/background.webp") center / cover fixed;
+  background: var(--bg) url("images/background.webp") center / cover fixed;
   color: var(--text);
   font: 1.0625rem/1.6 Rubik, system-ui, sans-serif;
 }
@@ -60,7 +60,7 @@ h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
   min-height: 100vh;
   min-height: 100svh;
   padding: max(29vw, 55vh) var(--gutter) 3rem;
-  background: linear-gradient(transparent 55%, var(--bg)), url("/images/welcome.webp") center top / cover no-repeat;
+  background: linear-gradient(transparent 55%, var(--bg)), url("images/welcome.webp") center top / cover no-repeat;
 }
 .intro { max-width: 46rem; }
 .greeting { margin: 0; min-height: 1.4em; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; transition: opacity 0.3s; }
@@ -73,7 +73,6 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); }
 
 .section { max-width: 76rem; margin: 0 auto; padding: 5rem var(--gutter); }
 h2 { margin: 0 0 2.5rem; font-size: clamp(1.75rem, 4vw, 2.75rem); }
-.status { color: var(--muted); }
 
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.75rem; }
 .project {
@@ -89,9 +88,9 @@ h2 { margin: 0 0 2.5rem; font-size: clamp(1.75rem, 4vw, 2.75rem); }
 .project-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .project-body { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
 .project-title { margin: 0 0 0.5rem; font-size: 1.375rem; }
-.project-description { margin: 0 0 1rem; }
-.project-tech { margin: auto 0 1.25rem; color: var(--muted); font-size: 0.9375rem; }
-.project-links { display: flex; gap: 0.75rem; margin: 0; }
+.project-description { margin: 0 0 1.25rem; }
+.project-tech { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+.project-links { display: flex; gap: 0.75rem; margin: auto 0 0; }
 
 .button {
   display: inline-flex;
@@ -108,7 +107,6 @@ h2 { margin: 0 0 2.5rem; font-size: clamp(1.75rem, 4vw, 2.75rem); }
 .button-outline { background: transparent; color: var(--text); }
 .button:hover { background: var(--text); border-color: var(--text); color: #140014; }
 .button svg { width: 1.2em; height: 1.2em; fill: currentColor; }
-[hidden] { display: none !important; }
 
 .about-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
 .bubble-wrap { position: relative; padding-bottom: 5rem; }
@@ -150,7 +148,7 @@ footer p { margin: 0; }
     padding-top: calc(3rem + 54vw);
     background:
       linear-gradient(transparent 3rem, var(--bg) calc(3rem + 112vw)),
-      var(--bg) url("/images/welcome.webp") center 3rem / 200vw auto no-repeat;
+      var(--bg) url("images/welcome.webp") center 3rem / 200vw auto no-repeat;
   }
   .nav { justify-content: space-between; padding: 0 calc(var(--gutter) - 0.5rem); }
   .nav a { padding: 0.9rem 0.5rem; font-size: 0.9375rem; }
